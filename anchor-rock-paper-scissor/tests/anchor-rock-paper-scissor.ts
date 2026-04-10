@@ -27,12 +27,12 @@ describe("anchor-rock-paper-scissor", () => {
   console.log("Program ID: ", program.programId.toString());
 
 
-  const ER_VALIDATOR = new anchor.web3.PublicKey("FnE6VJT5QNZdedZPnCoLsARgBwoE6DeJNjBs2H1gySXA"); // TEE ER Validator
+  const ER_VALIDATOR = new anchor.web3.PublicKey("MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo"); // TEE ER Validator
   const player1 = provider.wallet.payer;
   const player2 = anchor.web3.Keypair.generate();
 
-  const teeUrl = "https://tee.magicblock.app"
-  const teeWsUrl = "wss://tee.magicblock.app"
+  const teeUrl = "https://devnet-tee.magicblock.app"
+  const teeWsUrl = "wss://devnet-tee.magicblock.app"
   const ephemeralRpcEndpoint = (process.env.EPHEMERAL_PROVIDER_ENDPOINT || teeUrl).replace(/\/$/, "");
   const providerEphemeralRollup = new anchor.AnchorProvider(
     new anchor.web3.Connection(

@@ -100,7 +100,7 @@ describe("basic-test", async () => {
         ]
     : [
         {
-            pubkey: new PublicKey("FnE6VJT5QNZdedZPnCoLsARgBwoE6DeJNjBs2H1gySXA"),
+            pubkey: new PublicKey("MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo"),
             isSigner: false,
             isWritable: false,
         },

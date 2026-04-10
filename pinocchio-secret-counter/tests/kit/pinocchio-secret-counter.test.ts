@@ -58,8 +58,8 @@ describe("basic-test", async () => {
   const userPubkey = await getAddressFromPublicKey(userKeypair.publicKey)
 
   // Set up PER connection
-  const teeUrl = process.env.EPHEMERAL_PROVIDER_ENDPOINT || "https://tee.magicblock.app";
-  const teeWsUrl = process.env.EPHEMERAL_WS_ENDPOINT || "wss://tee.magicblock.app";
+  const teeUrl = process.env.EPHEMERAL_PROVIDER_ENDPOINT || "https://devnet-tee.magicblock.app";
+  const teeWsUrl = process.env.EPHEMERAL_WS_ENDPOINT || "wss://devnet-tee.magicblock.app";
   const authToken = teeUrl.startsWith("https://tee") ? (await getAuthToken(teeUrl, userPubkey, (message: Uint8Array) => Promise.resolve(nacl.sign.detached(message, new Uint8Array(
   (JSON.parse(process.env.PRIVATE_KEY ?? "[]") as number[])))))).token : "";
   const teeUserUrl = `${teeUrl}?token=${authToken}`;
@@ -114,7 +114,7 @@ describe("basic-test", async () => {
     ]
     : [
         {
-          address: address("FnE6VJT5QNZdedZPnCoLsARgBwoE6DeJNjBs2H1gySXA"),
+          address: address("MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo"),
           role: AccountRole.READONLY
         }
     ];
